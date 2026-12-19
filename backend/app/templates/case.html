@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#15181d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin />
+    {% if view %}
+    <title>{{ view.stamp }}: {{ view.headline }} | Courtroom of Code</title>
+    <meta name="description" content="{{ view.description }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Courtroom of Code" />
+    <meta property="og:title" content="{{ view.stamp }}: {{ view.headline }}" />
+    <meta property="og:description" content="{{ view.description }}" />
+    <meta property="og:url" content="{{ base_url }}/c/{{ view.id }}" />
+    <meta property="og:image" content="{{ base_url }}/api/og/{{ view.id }}.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ view.stamp }}. {{ view.headline }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {% else %}
+    <title>No such case | Courtroom of Code</title>
+    {% endif %}
+    <style>
+      @font-face { font-family: 'Alfa Slab One'; src: url('/fonts/alfa-slab-one.woff2') format('woff2'); font-display: swap; }
+      @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+      @font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+      :root {
+        --base: oklch(19% 0.012 255); --raised: oklch(23% 0.013 255); --line: oklch(32% 0.014 255);
+        --text: oklch(93% 0.012 85); --dim: oklch(75% 0.014 85);
+        --red: oklch(68% 0.19 25); --teal: oklch(76% 0.11 195); --brass: oklch(83% 0.13 85);
+        --display: 'Alfa Slab One', Georgia, serif; --body: 'Hanken Grotesk', ui-sans-serif, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+        --gutter: clamp(1.25rem, 4vw, 4rem);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; overflow-x: clip; background: var(--base); }
+      body { color: var(--text); font: 400 1rem/1.6 var(--body); }
+      main { max-width: 74rem; margin: 0 auto; padding: 1.5rem var(--gutter) 4rem; display: grid; gap: 3rem; }
+      p, h1, h2, h3, pre, ol, ul { margin: 0; }
+      a { color: var(--brass); }
+      :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+      .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+      .wordmark { color: var(--text); font: 400 1.25rem/1.2 var(--display); text-decoration: none; }
+      .button { display: inline-grid; place-items: center; min-height: 48px; padding: 0 1.4rem; border-radius: 8px; color: var(--base); background: var(--brass); font-weight: 700; text-decoration: none; }
+      @media (hover: hover) { .button:hover { background: var(--text); } }
+      .verdict { display: grid; gap: 1rem; }
+      .stamp { width: fit-content; max-width: 100%; padding: 0.4rem 1.2rem; border: 4px solid currentColor; border-radius: 6px; font: 400 clamp(2.2rem, 6vw, 4.6rem)/1.05 var(--display); rotate: -2deg; overflow-wrap: break-word; }
+      .guilty { color: var(--red); } .not_guilty { color: var(--teal); } .guilty_with_fixes { color: var(--brass); }
+      .summary { max-width: 60ch; font-size: 1.2rem; color: var(--dim); }
+      .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3rem; align-items: start; }
+      h2 { font: 400 1.5rem/1.2 var(--display); }
+      .code { overflow-x: auto; padding: 1rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; font: 500 0.875rem/1.55 var(--mono); }
+      .row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); padding-right: 1rem; white-space: pre; }
+      .row b { padding-right: 0.8rem; color: var(--dim); font-weight: 400; text-align: right; user-select: none; }
+      .row.prosecution { background: oklch(68% 0.19 25 / 0.16); box-shadow: inset 3px 0 var(--red); }
+      .speech { display: grid; gap: 0.75rem; padding-left: 1rem; border-left: 4px solid var(--line); }
+      .speech.prosecution { border-color: var(--red); } .speech.defence { border-color: var(--teal); } .speech.judge { border-color: var(--brass); }
+      .speech h3 { font: 700 1rem/1.3 var(--body); }
+      .prosecution h3 { color: var(--red); } .defence h3 { color: var(--teal); } .judge h3 { color: var(--brass); }
+      .charge { display: grid; gap: 0.25rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+      .charge .line { font: 500 0.875rem var(--mono); color: var(--dim); }
+      .tag { font-weight: 700; } .high { color: var(--red); } .medium { color: var(--brass); } .low { color: var(--dim); }
+      .conceded { color: var(--dim); font-style: normal; font-weight: 700; }
+      .diff { overflow-x: auto; padding: 0.75rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; font: 500 0.875rem/1.55 var(--mono); }
+      .diff div { padding: 0 1rem; white-space: pre; }
+      .diff .add { background: oklch(76% 0.11 195 / 0.16); color: var(--teal); }
+      .diff .del { background: oklch(68% 0.19 25 / 0.16); color: var(--red); }
+      .diff .hunk { color: var(--dim); }
+      .stack { display: grid; gap: 2rem; }
+      .foot { color: var(--dim); font-size: 0.9375rem; display: grid; gap: 0.5rem; }
+      @media (max-width: 56rem) { .case { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <a class="wordmark" href="/">Courtroom of Code</a>
+        <a class="button" href="/">Try your own code</a>
+      </div>
+      {% if view %}
+      <section class="verdict" aria-labelledby="verdict">
+        <h1 class="stamp {{ view.verdict }}" id="verdict">{{ view.stamp }}</h1>
+        <p class="summary">{{ view.summary }}</p>
+      </section>
+      <div class="case">
+        <section aria-labelledby="evidence" class="stack">
+          <h2 id="evidence">The evidence</h2>
+          <div class="code" role="region" aria-label="The code on trial" tabindex="0">
+            {% for row in view.rows %}<div class="row{% if row.charged %} prosecution{% endif %}"><b>{{ row.number }}</b><span>{{ row.text }}</span></div>{% endfor %}
+          </div>
+          <p class="foot">Shared by its owner. {{ view.language }}.</p>
+        </section>
+        <div class="stack">
+          <section class="speech prosecution" aria-labelledby="pros">
+            <h3 id="pros">The prosecution</h3>
+            <p>{{ view.prosecution_opening }}</p>
+            {% for c in view.charges %}<div class="charge"><p class="line">Charge {{ c.number }}, line {{ c.line }}</p><p>{{ c.issue }} <span class="tag {{ c.severity }}">{{ c.severity }}</span></p></div>{% endfor %}
+            {% if not view.charges %}<p>The prosecution found nothing worth charging.</p>{% endif %}
+          </section>
+          {% if view.answers %}
+          <section class="speech defence" aria-labelledby="def">
+            <h3 id="def">The defence</h3>
+            <p>{{ view.defence_opening }}</p>
+            {% for a in view.answers %}<div class="charge"><p class="line">Charge {{ a.charge }}{% if a.concede %} <span class="conceded">conceded</span>{% endif %}</p><p>{{ a.argument }}</p></div>{% endfor %}
+          </section>
+          {% endif %}
+          {% if view.rulings %}
+          <section class="speech judge" aria-labelledby="judge">
+            <h3 id="judge">The judge</h3>
+            {% for r in view.rulings %}<div class="charge"><p class="line">Charge {{ r.charge }}: {{ 'guilty' if r.guilty else 'not guilty' }}, <span class="tag {{ r.severity }}">{{ r.severity }}</span></p><p>{{ r.reason }}</p></div>{% endfor %}
+          </section>
+          {% endif %}
+        </div>
+      </div>
+      {% if view.diff %}
+      <section aria-labelledby="fix" class="stack">
+        <h2 id="fix">The fix the court ordered</h2>
+        <div class="diff" role="region" aria-label="Changes ordered by the court" tabindex="0">
+          {% for d in view.diff %}<div class="{{ d.kind }}">{{ d.text }}</div>{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% else %}
+      <section class="verdict">
+        <h1 class="stamp guilty_with_fixes">No such case</h1>
+        <p class="summary">This link is wrong, or that case was never shared.</p>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

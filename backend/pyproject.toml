@@ -1,0 +1,42 @@
+[project]
+name = "courtroom-of-code-api"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.168.3",
+    "groq>=1.7.0",
+    "jinja2>=3.1.6",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "watchfiles>=1.3.0",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app/prompts.py" = ["E501"]
+"app/grounding.py" = ["E501"]
+"app/share.py" = ["E501"]
+"app/db.py" = ["E501"]
+"tests/*" = ["E501"]
+
+"../evals/*" = ["E501"]

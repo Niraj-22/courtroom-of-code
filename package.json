@@ -1,0 +1,19 @@
+{
+  "name": "courtroom-of-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install && cd backend && uv sync",
+    "dev": "concurrently -k -n db,api,web -c yellow,cyan,magenta \"npm:dev:db\" \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:db": "node scripts/local-db.mjs",
+    "dev:api": "cd backend && uv run python -m app.db && uv run watchfiles --filter python \"uvicorn main:app --port 8001\" main.py app",
+    "dev:web": "npm --prefix frontend run dev",
+    "test": "npm run test:api && npm run test:web",
+    "test:api": "cd backend && uv run pytest",
+    "test:web": "npm --prefix frontend run test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "embedded-postgres": "^19.0.0-beta.20"
+  }
+}
