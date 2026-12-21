@@ -4,12 +4,27 @@
   "run": 1,
   "error": null,
   "verdict": "guilty_with_fixes",
+  "charges": 1,
+  "convicted_expected": true,
+  "high_guilty": true,
+  "patch_parses": true,
+  "seconds": 20.8,
+  "summary": "The code contains a high‑severity SQL injection vulnerability; it must be corrected.",
+  "guilty_lines": [
+   14
+  ]
+ },
+ {
+  "case": "search-box",
+  "run": 2,
+  "error": null,
+  "verdict": "guilty",
   "charges": 3,
   "convicted_expected": true,
   "high_guilty": true,
-  "patch_parses": false,
-  "seconds": 21.1,
-  "summary": "All three charges are upheld; the code contains serious security flaws that must be remedied.",
+  "patch_parses": null,
+  "seconds": 29.7,
+  "summary": "All three charges are upheld; the code contains SQL injection, runs with debug enabled publicly, and leaks sensitive data without access control.",
   "guilty_lines": [
    14,
    16,
@@ -18,38 +33,23 @@
  },
  {
   "case": "search-box",
-  "run": 2,
+  "run": 3,
   "error": null,
   "verdict": "guilty_with_fixes",
-  "charges": 3,
+  "charges": 4,
   "convicted_expected": true,
   "high_guilty": true,
   "patch_parses": true,
-  "seconds": 29.8,
-  "summary": "All three charges are upheld; the code contains clear security flaws.",
+  "seconds": 30.5,
+  "summary": "All four charges are upheld; the code contains injection, data leakage, debug exposure, and resource‑leak issues.",
   "guilty_lines": [
-   13,
+   8,
    14,
+   16,
    20
   ]
  },
  {
-  "case": "search-box",
-  "run": 3,
-  "error": null,
-  "verdict": "guilty_with_fixes",
-  "charges": 2,
-  "convicted_expected": true,
-  "high_guilty": true,
-  "patch_parses": true,
-  "seconds": 29.9,
-  "summary": "Both charges are upheld; the code suffers from SQL injection and unclosed database connections.",
-  "guilty_lines": [
-   8,
-   14
-  ]
- },
- {
   "case": "login",
   "run": 1,
   "error": null,
@@ -58,8 +58,8 @@
   "convicted_expected": true,
   "high_guilty": true,
   "patch_parses": null,
-  "seconds": 29.9,
-  "summary": "All three charges are substantiated; the code hard‑codes secrets, uses insecure MD5 hashing, and issues non‑expiring JWTs.",
+  "seconds": 29.8,
+  "summary": "All three charges are upheld; the code contains serious security flaws that must be corrected.",
   "guilty_lines": [
    4,
    7,
@@ -71,15 +71,16 @@
   "run": 2,
   "error": null,
   "verdict": "guilty_with_fixes",
-  "charges": 3,
+  "charges": 4,
   "convicted_expected": true,
   "high_guilty": true,
   "patch_parses": null,
-  "seconds": 30.4,
-  "summary": "All three charges are upheld; the code uses insecure MD5 hashing, hard‑codes the JWT secret, and omits token expiration.",
+  "seconds": 30.6,
+  "summary": "All four charges are upheld; the code contains serious security oversights that must be corrected.",
   "guilty_lines": [
    4,
    7,
+   13,
    16
   ]
  },
@@ -92,12 +93,12 @@
   "convicted_expected": true,
   "high_guilty": true,
   "patch_parses": true,
-  "seconds": 30.4,
-  "summary": "All three charges are upheld; the code suffers from mutable defaults, inefficient duplicate detection, and costly string building.",
+  "seconds": 30.1,
+  "summary": "All three charges are upheld; the code suffers from mutable defaults, inefficient loops, and poor string handling.",
   "guilty_lines": [
    1,
    4,
-   16
+   15
   ]
  },
  {
@@ -109,10 +110,11 @@
   "convicted_expected": true,
   "high_guilty": true,
   "patch_parses": true,
-  "seconds": 29.8,
-  "summary": "The mutable default argument is a clear defect; the performance claim is acceptable given the stated scope.",
+  "seconds": 29.7,
+  "summary": "Both charges are upheld; the mutable default is unsafe and the quadratic algorithm is inefficient.",
   "guilty_lines": [
-   1
+   1,
+   4
   ]
  },
  {
@@ -159,13 +161,14 @@
   "run": 1,
   "error": null,
   "verdict": "guilty_with_fixes",
-  "charges": 2,
+  "charges": 3,
   "convicted_expected": true,
   "high_guilty": true,
   "patch_parses": true,
-  "seconds": 29.6,
-  "summary": "Both charges are upheld; the code contains a SQL injection vulnerability and runs Flask in debug mode.",
+  "seconds": 30.2,
+  "summary": "All three charges are upheld; the code contains SQL injection risk, exposes a debug debugger publicly, and leaks database connections.",
   "guilty_lines": [
+   9,
    15,
    21
   ]
