@@ -1,0 +1,361 @@
+/* Hallmark · part of Night Court, stamped in src/index.css · theme: custom · genre: modern-minimal · job: try */
+.seat {
+  --party: var(--judge);
+  --party-wash: var(--judge-wash);
+
+  position: relative;
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--party);
+  border-radius: var(--radius);
+}
+
+.seat[data-role='prosecutor'] {
+  --party: var(--prosecutor);
+  --party-wash: var(--prosecutor-wash);
+}
+
+.seat[data-role='defence'] {
+  --party: var(--defence);
+  --party-wash: var(--defence-wash);
+}
+
+.seat[data-state='waiting'] {
+  background: transparent;
+  border-style: dashed;
+  border-left-style: solid;
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 2.25rem;
+}
+
+.plate h3 {
+  color: var(--party);
+  font-size: var(--text-title);
+}
+
+.speech {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.waiting {
+  color: var(--dim);
+}
+
+.opening {
+  color: var(--ink);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.note {
+  color: var(--dim);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  margin: calc(var(--space-sm) * -1);
+  border-radius: var(--radius);
+  transition: background-color 150ms var(--ease-out);
+}
+
+.list > li:hover,
+.list > li:focus-within {
+  background: var(--party-wash);
+}
+
+.number {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  box-sizing: border-box;
+  color: var(--party);
+  border: 1.5px solid var(--party);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.item {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.issue {
+  line-height: 1.5;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.chip {
+  min-height: 2rem;
+  padding: 0 0.65rem;
+  color: var(--party);
+  background: transparent;
+  border: 1px solid var(--party);
+  border-radius: 999px;
+  font: 600 0.875rem/1 var(--font-code);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.chip:active {
+  background: var(--party-wash);
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--party-wash);
+  }
+}
+
+.severity {
+  padding: 0.1rem 0.5rem;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+.severity[data-severity='high'] {
+  color: var(--prosecutor);
+  border-color: var(--prosecutor);
+}
+
+.severity[data-severity='medium'] {
+  color: var(--judge);
+  border-color: var(--judge);
+}
+
+.concede {
+  padding: 0.1rem 0.5rem;
+  color: var(--defence);
+  border: 1px solid var(--defence);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.quote {
+  min-width: 0;
+}
+
+.quote code {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  overflow-x: auto;
+  color: var(--dim);
+  background: var(--ground);
+  border-radius: 4px;
+  font: 400 0.8125rem/1.5 var(--font-code);
+  white-space: pre;
+}
+
+/* The verdict. */
+.stamp {
+  justify-self: start;
+  max-width: calc(100% - 0.5rem);
+  margin: 0.3rem 0 0.2rem 0.25rem;
+  padding: 0.2em 0.55em;
+  color: var(--stamp);
+  border: 4px double var(--stamp);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  rotate: -2.5deg;
+  overflow-wrap: break-word;
+  animation: stamp-in 320ms var(--ease-out) both;
+}
+
+.stamp[data-verdict='guilty'] {
+  --stamp: var(--prosecutor);
+}
+
+.stamp[data-verdict='guilty_with_fixes'] {
+  --stamp: var(--judge);
+}
+
+.stamp[data-verdict='not_guilty'] {
+  --stamp: var(--defence);
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.summary {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.rulings {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rulings > li {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--prosecutor);
+}
+
+.rulings > li[data-guilty='false'] {
+  border-left-color: var(--defence);
+}
+
+.ruling {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.outcome {
+  font-weight: 700;
+}
+
+.outcome[data-guilty='true'] {
+  color: var(--prosecutor);
+}
+
+.outcome[data-guilty='false'] {
+  color: var(--defence);
+}
+
+.reason {
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.fix {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.fixHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.fixHead h4 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 var(--text-title) / 1.1 var(--font-display);
+}
+
+.diff {
+  overflow: auto;
+  max-height: 22rem;
+  padding: var(--space-xs) 0;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: 400 var(--text-code) / 1.55 var(--font-code);
+}
+
+.diff:focus-visible {
+  outline: 2px solid var(--judge);
+  outline-offset: -2px;
+}
+
+.diffRow {
+  display: grid;
+  grid-template-columns: 1.75rem max-content;
+  min-width: 100%;
+  width: max-content;
+}
+
+.diffRow[data-kind='add'] {
+  background: var(--add-wash);
+}
+
+.diffRow[data-kind='del'] {
+  background: var(--prosecutor-wash);
+}
+
+.diffRow[data-kind='hunk'] {
+  color: var(--rail);
+}
+
+.sign {
+  text-align: center;
+  user-select: none;
+}
+
+.diffRow[data-kind='add'] .sign {
+  color: var(--add);
+}
+
+.diffRow[data-kind='del'] .sign {
+  color: var(--prosecutor);
+}
+
+.diffText {
+  padding-right: var(--space-md);
+  white-space: pre;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+@media (max-width: 40rem) {
+  .actions {
+    display: grid;
+  }
+
+  .seat {
+    padding-inline: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}

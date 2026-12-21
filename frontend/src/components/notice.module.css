@@ -1,0 +1,27 @@
+/* Hallmark · part of Night Court, stamped in src/index.css · theme: custom · genre: modern-minimal · job: try */
+.notice {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--prosecutor);
+  border-radius: var(--radius);
+}
+
+.notice[data-kind='limit'] {
+  border-left-color: var(--judge);
+}
+
+.message {
+  color: var(--ink);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.count {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}

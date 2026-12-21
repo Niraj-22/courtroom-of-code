@@ -1,0 +1,30 @@
+[
+ {
+  "id": "search-box",
+  "title": "The search box",
+  "language": "python",
+  "blurb": "A tiny Flask endpoint that looks up users by name.",
+  "code": "import sqlite3\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\n\n\ndef db():\n    return sqlite3.connect(\"shop.db\")\n\n\n@app.get(\"/user\")\ndef find_user():\n    name = request.args.get(\"name\", \"\")\n    cur = db().execute(\"SELECT id, email FROM users WHERE name = '\" + name + \"'\")\n    rows = cur.fetchall()\n    return jsonify(rows)\n\n\nif __name__ == \"__main__\":\n    app.run(host=\"0.0.0.0\", debug=True)\n"
+ },
+ {
+  "id": "login",
+  "title": "The login",
+  "language": "javascript",
+  "blurb": "A Node login handler that hands out tokens.",
+  "code": "const crypto = require(\"crypto\");\nconst jwt = require(\"jsonwebtoken\");\n\nconst SECRET = \"supersecret123\";\n\nfunction hash(password) {\n  return crypto.createHash(\"md5\").update(password).digest(\"hex\");\n}\n\nasync function login(req, res, users) {\n  const { email, password } = req.body;\n  const user = users.find((u) => u.email === email);\n  if (!user || user.passwordHash !== hash(password)) {\n    return res.status(401).json({ error: \"Wrong email or password\" });\n  }\n  const token = jwt.sign({ id: user.id, admin: user.admin }, SECRET);\n  res.json({ token });\n}\n\nmodule.exports = { login };\n"
+ },
+ {
+  "id": "duplicates",
+  "title": "The duplicate finder",
+  "language": "python",
+  "blurb": "Finds repeated emails in a list of signups.",
+  "code": "def find_duplicates(emails, seen=[]):\n    duplicates = []\n    for i in range(len(emails)):\n        for j in range(len(emails)):\n            if i != j and emails[i] == emails[j] and emails[i] not in duplicates:\n                duplicates.append(emails[i])\n    for email in emails:\n        if email not in seen:\n            seen.append(email)\n    return duplicates\n\n\ndef report(emails):\n    out = \"\"\n    for email in find_duplicates(emails):\n        out += email + \"\\n\"\n    return out\n"
+ },
+ {
+  "id": "tidy",
+  "title": "The tidy helper",
+  "language": "python",
+  "blurb": "A small, careful function. Will the court find anything?",
+  "code": "from collections import Counter\n\n\ndef top_words(text: str, count: int = 5) -> list[tuple[str, int]]:\n    \"\"\"Return the most common words in text, ignoring case and punctuation.\"\"\"\n    if count < 1:\n        raise ValueError(\"count must be at least 1\")\n    words = [\"\".join(ch for ch in w if ch.isalnum()) for w in text.lower().split()]\n    return Counter(w for w in words if w).most_common(count)\n"
+ }
+]
