@@ -1,6 +1,7 @@
 """The public side of a case: a page that works without scripts, and its link-preview image."""
 
 import io
+import re
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -37,6 +38,122 @@ def headline_of(result: dict[str, Any]) -> str:
         order = {"high": 0, "medium": 1, "low": 2}
         return min(charges, key=lambda c: order[c["severity"]])["issue"]
     return result["verdict"]["summary"]
+
+
+KEYWORDS = frozenset(
+    [
+        "def",
+        "class",
+        "return",
+        "if",
+        "elif",
+        "else",
+        "for",
+        "while",
+        "in",
+        "not",
+        "and",
+        "or",
+        "is",
+        "import",
+        "from",
+        "as",
+        "with",
+        "try",
+        "except",
+        "finally",
+        "raise",
+        "lambda",
+        "yield",
+        "pass",
+        "break",
+        "continue",
+        "async",
+        "await",
+        "None",
+        "True",
+        "False",
+        "function",
+        "const",
+        "let",
+        "var",
+        "new",
+        "this",
+        "typeof",
+        "null",
+        "undefined",
+        "true",
+        "false",
+        "switch",
+        "case",
+        "default",
+        "throw",
+        "catch",
+        "export",
+        "public",
+        "private",
+        "static",
+        "void",
+        "int",
+        "string",
+        "bool",
+        "package",
+        "func",
+        "fn",
+        "struct",
+        "impl",
+        "use",
+        "mut",
+        "match",
+        "enum",
+        "interface",
+        "type",
+        "extends",
+        "implements",
+        "select",
+        "insert",
+        "update",
+        "delete",
+        "where",
+        "create",
+        "table",
+        "values",
+        "set",
+        "join",
+        "into",
+        "echo",
+        "end",
+        "do",
+        "puts",
+    ]
+)
+_TOKEN = re.compile(
+    r"(?P<comment>#.*|//.*|--\s.*)|(?P<string>\"(?:[^\"\\\\]|\\\\.)*\"?|'(?:[^'\\\\]|\\\\.)*'?|`[^`]*`?)"
+    r"|(?P<number>\b\d[\d_.]*\b)|(?P<word>[A-Za-z_$][\w$]*)"
+)
+
+
+def highlight(text: str) -> list[tuple[str, str]]:
+    """Split a line into (kind, text) pieces for colouring. Good enough for one line at a time."""
+    out: list[tuple[str, str]] = []
+    pos = 0
+    for m in _TOKEN.finditer(text):
+        if m.start() > pos:
+            out.append(("", text[pos : m.start()]))
+        kind, piece = m.lastgroup or "", m.group()
+        if kind == "word":
+            kind = (
+                "keyword"
+                if piece in KEYWORDS or (piece.lower() in KEYWORDS and piece.isupper())
+                else "function"
+                if text[m.end() : m.end() + 1] == "("
+                else ""
+            )
+        out.append((kind, piece))
+        pos = m.end()
+    if pos < len(text):
+        out.append(("", text[pos:]))
+    return out
 
 
 def _diff_rows(diff: str | None) -> list[dict[str, str]]:
@@ -77,7 +194,7 @@ def view_of(case: Case) -> dict[str, Any]:
         "Put your own code on trial.",
         "language": case.language,
         "rows": [
-            {"number": n, "text": text, "charged": n in charged}
+            {"number": n, "text": text, "tokens": highlight(text), "charged": n in charged}
             for n, text in enumerate(result["code"].replace("\t", "    ").split("\n"), 1)
         ],
         "prosecution_opening": result["charges"]["opening"],

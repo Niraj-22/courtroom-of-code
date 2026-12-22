@@ -257,3 +257,10 @@ def test_database_outage_is_friendly(api):
 
 def test_the_line_in_the_sample_is_where_the_tests_think_it_is():
     assert "SELECT" in SQL_SAMPLE.splitlines()[LINE - 1]
+
+
+def test_the_shared_page_colours_the_code():
+    from app.share import highlight
+
+    kinds = {k for line in ("def f(x):  # note", '    return "a" + 1') for k, _ in highlight(line)}
+    assert {"keyword", "function", "string", "number", "comment"} <= kinds

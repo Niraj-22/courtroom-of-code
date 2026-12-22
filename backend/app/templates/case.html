@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#15181d" />
+    <meta name="theme-color" content="#0f0e14" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin />
     {% if view %}
@@ -28,49 +28,56 @@
       @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
       @font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
       :root {
-        --base: oklch(19% 0.012 255); --raised: oklch(23% 0.013 255); --line: oklch(32% 0.014 255);
-        --text: oklch(93% 0.012 85); --dim: oklch(75% 0.014 85);
-        --red: oklch(68% 0.19 25); --teal: oklch(76% 0.11 195); --brass: oklch(83% 0.13 85);
-        --display: 'Alfa Slab One', Georgia, serif; --body: 'Hanken Grotesk', ui-sans-serif, sans-serif;
+        color-scheme: dark;
+        --background: oklch(0.14 0.014 285); --foreground: oklch(0.97 0.006 285); --card: oklch(0.185 0.016 285);
+        --muted: oklch(0.74 0.02 285); --border: oklch(1 0 0 / 11%); --accent: oklch(0.7 0.19 295);
+        --prosecution: oklch(0.72 0.18 18); --defence: oklch(0.82 0.12 190); --judge: oklch(0.85 0.14 85);
+        --display: 'Alfa Slab One', Georgia, serif; --body: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
         --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-        --gutter: clamp(1.25rem, 4vw, 4rem);
+        --gutter: clamp(1.25rem, 4vw, 3rem);
       }
       *, *::before, *::after { box-sizing: border-box; }
-      html, body { margin: 0; overflow-x: clip; background: var(--base); }
-      body { color: var(--text); font: 400 1rem/1.6 var(--body); }
-      main { max-width: 74rem; margin: 0 auto; padding: 1.5rem var(--gutter) 4rem; display: grid; gap: 3rem; }
-      p, h1, h2, h3, pre, ol, ul { margin: 0; }
-      a { color: var(--brass); }
-      :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+      html, body { margin: 0; overflow-x: clip; background: var(--background); }
+      body { color: var(--foreground); font: 400 1rem/1.6 var(--body); min-height: 100vh;
+        background: radial-gradient(60rem 30rem at 50% -8rem, oklch(0.4 0.16 295 / 0.35), transparent 70%), var(--background); }
+      main { max-width: 72rem; margin: 0 auto; padding: 1.25rem var(--gutter) 4rem; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+      p, h1, h2, h3, pre { margin: 0; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
       .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-      .wordmark { color: var(--text); font: 400 1.25rem/1.2 var(--display); text-decoration: none; }
-      .button { display: inline-grid; place-items: center; min-height: 48px; padding: 0 1.4rem; border-radius: 8px; color: var(--base); background: var(--brass); font-weight: 700; text-decoration: none; }
-      @media (hover: hover) { .button:hover { background: var(--text); } }
-      .verdict { display: grid; gap: 1rem; }
-      .stamp { width: fit-content; max-width: 100%; padding: 0.4rem 1.2rem; border: 4px solid currentColor; border-radius: 6px; font: 400 clamp(2.2rem, 6vw, 4.6rem)/1.05 var(--display); rotate: -2deg; overflow-wrap: break-word; }
-      .guilty { color: var(--red); } .not_guilty { color: var(--teal); } .guilty_with_fixes { color: var(--brass); }
-      .summary { max-width: 60ch; font-size: 1.2rem; color: var(--dim); }
-      .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3rem; align-items: start; }
-      h2 { font: 400 1.5rem/1.2 var(--display); }
-      .code { overflow-x: auto; padding: 1rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; font: 500 0.875rem/1.55 var(--mono); }
-      .row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); padding-right: 1rem; white-space: pre; }
-      .row b { padding-right: 0.8rem; color: var(--dim); font-weight: 400; text-align: right; user-select: none; }
-      .row.prosecution { background: oklch(68% 0.19 25 / 0.16); box-shadow: inset 3px 0 var(--red); }
-      .speech { display: grid; gap: 0.75rem; padding-left: 1rem; border-left: 4px solid var(--line); }
-      .speech.prosecution { border-color: var(--red); } .speech.defence { border-color: var(--teal); } .speech.judge { border-color: var(--brass); }
-      .speech h3 { font: 700 1rem/1.3 var(--body); }
-      .prosecution h3 { color: var(--red); } .defence h3 { color: var(--teal); } .judge h3 { color: var(--brass); }
-      .charge { display: grid; gap: 0.25rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
-      .charge .line { font: 500 0.875rem var(--mono); color: var(--dim); }
-      .tag { font-weight: 700; } .high { color: var(--red); } .medium { color: var(--brass); } .low { color: var(--dim); }
-      .conceded { color: var(--dim); font-style: normal; font-weight: 700; }
-      .diff { overflow-x: auto; padding: 0.75rem 0; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; font: 500 0.875rem/1.55 var(--mono); }
+      .wordmark { color: var(--foreground); font: 400 1.15rem/1.2 var(--display); text-decoration: none; }
+      .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; color: oklch(0.2 0.02 285); background: var(--foreground); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: background-color 0.15s; }
+      @media (hover: hover) { .button:hover { background: oklch(0.88 0.08 295); } }
+      .verdict { display: grid; gap: 1rem; justify-items: start; }
+      .stamp { width: fit-content; max-width: 100%; padding: 0.35rem 1.1rem; border: 3px solid currentColor; border-radius: 0.75rem; font: 400 clamp(2rem, 6vw, 4rem)/1.05 var(--display); rotate: -2deg; overflow-wrap: break-word; }
+      .guilty { color: var(--prosecution); } .not_guilty { color: var(--defence); } .guilty_with_fixes { color: var(--judge); }
+      .summary { max-width: 60ch; font-size: 1.15rem; color: var(--muted); }
+      .case { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem; align-items: start; }
+      h2 { font: 600 1.125rem/1.3 var(--body); }
+      .stack { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+      /* The code window: a gradient backdrop, a dark window, three dots and a title. */
+      .backdrop { padding: clamp(0.6rem, 2.5vw, 1.5rem); border-radius: 1.5rem; background: linear-gradient(135deg, #a78bfa, #d8b4fe 55%, #f5d0fe); }
+      .window { overflow: hidden; border-radius: 1rem; border: 1px solid rgb(255 255 255 / 0.15); background: rgb(43 37 53 / 0.96); box-shadow: 0 30px 60px -20px rgb(45 10 90 / 0.7); }
+      .bar { display: flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1rem; }
+      .bar i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: rgb(255 255 255 / 0.2); }
+      .bar span { flex: 1; min-width: 0; margin-left: 0.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: rgb(255 255 255 / 0.55); text-align: center; padding-right: 3.5rem; }
+      .code, .diff { overflow-x: auto; padding: 0.25rem 0 1rem; font: 500 0.8125rem/1.65 var(--mono); color: #e8e4f0; }
+      .row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-right: 1rem; white-space: pre; }
+      .row b { padding-right: 0.9rem; color: rgb(255 255 255 / 0.3); font-weight: 400; text-align: right; user-select: none; }
+      .row.prosecution { background: oklch(0.72 0.18 18 / 0.2); box-shadow: inset 3px 0 var(--prosecution); }
+      .keyword { color: #ff79c6; } .string { color: #f1fa8c; } .function { color: #50fa7b; } .number { color: #bd93f9; } .comment { color: #8b84a0; font-style: italic; }
       .diff div { padding: 0 1rem; white-space: pre; }
-      .diff .add { background: oklch(76% 0.11 195 / 0.16); color: var(--teal); }
-      .diff .del { background: oklch(68% 0.19 25 / 0.16); color: var(--red); }
-      .diff .hunk { color: var(--dim); }
-      .stack { display: grid; gap: 2rem; }
-      .foot { color: var(--dim); font-size: 0.9375rem; display: grid; gap: 0.5rem; }
+      .diff .add { background: oklch(0.82 0.12 190 / 0.18); color: #7ee8d6; }
+      .diff .del { background: oklch(0.72 0.18 18 / 0.2); color: #ff9d96; }
+      .diff .hunk { color: #8b84a0; }
+      .speech { display: grid; gap: 0.6rem; padding: 1rem 1.1rem; border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: 1rem; background: var(--card); }
+      .speech.prosecution { border-left-color: var(--prosecution); } .speech.defence { border-left-color: var(--defence); } .speech.judge { border-left-color: var(--judge); }
+      .speech h3 { font: 700 0.9375rem/1.3 var(--body); }
+      .prosecution h3 { color: var(--prosecution); } .defence h3 { color: var(--defence); } .judge h3 { color: var(--judge); }
+      .charge { display: grid; gap: 0.2rem; padding: 0.6rem 0 0; border-top: 1px solid var(--border); }
+      .charge .line { font: 500 0.8125rem var(--mono); color: var(--muted); }
+      .tag { font-weight: 700; } .high { color: var(--prosecution); } .medium { color: var(--judge); } .low { color: var(--muted); }
+      .conceded { color: var(--muted); font-weight: 700; }
+      .foot { color: var(--muted); font-size: 0.9375rem; }
       @media (max-width: 56rem) { .case { grid-template-columns: minmax(0, 1fr); } }
     </style>
   </head>
@@ -88,9 +95,12 @@
       <div class="case">
         <section aria-labelledby="evidence" class="stack">
           <h2 id="evidence">The evidence</h2>
-          <div class="code" role="region" aria-label="The code on trial" tabindex="0">
-            {% for row in view.rows %}<div class="row{% if row.charged %} prosecution{% endif %}"><b>{{ row.number }}</b><span>{{ row.text }}</span></div>{% endfor %}
-          </div>
+          <div class="backdrop"><div class="window">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>evidence · {{ view.language }}</span></div>
+            <div class="code" role="region" aria-label="The code on trial" tabindex="0">
+              {% for row in view.rows %}<div class="row{% if row.charged %} prosecution{% endif %}"><b>{{ row.number }}</b><span>{% for kind, text in row.tokens %}{% if kind %}<span class="{{ kind }}">{{ text }}</span>{% else %}{{ text }}{% endif %}{% endfor %}</span></div>{% endfor %}
+            </div>
+          </div></div>
           <p class="foot">Shared by its owner. {{ view.language }}.</p>
         </section>
         <div class="stack">
@@ -118,9 +128,12 @@
       {% if view.diff %}
       <section aria-labelledby="fix" class="stack">
         <h2 id="fix">The fix the court ordered</h2>
-        <div class="diff" role="region" aria-label="Changes ordered by the court" tabindex="0">
-          {% for d in view.diff %}<div class="{{ d.kind }}">{{ d.text }}</div>{% endfor %}
-        </div>
+        <div class="backdrop"><div class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>the fix · diff</span></div>
+          <div class="diff" role="region" aria-label="Changes ordered by the court" tabindex="0">
+            {% for d in view.diff %}<div class="{{ d.kind }}">{{ d.text }}</div>{% endfor %}
+          </div>
+        </div></div>
       </section>
       {% endif %}
       {% else %}
