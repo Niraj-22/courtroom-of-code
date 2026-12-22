@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Switch } from '@astryxdesign/core/Switch'
+import { Gavel as GavelIcon } from 'lucide-react'
+import { Switch } from '@/components/ui/switch'
+import { Spotlight } from './components/effects/Spotlight'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Evidence } from './components/Evidence'
 import type { Pulse } from './components/CodeView'
@@ -11,7 +13,6 @@ import type { SharePayload } from './lib/api'
 import { useReadAloud } from './lib/useReadAloud'
 import { useTrial } from './lib/useTrial'
 import type { Sample } from './lib/types'
-import styles from './app.module.css'
 
 // The verdict, its diff, the share dialog and the gavel are only needed once a trial gets going.
 const loadVerdict = () => import('./components/Verdict')
@@ -119,113 +120,137 @@ export default function App() {
   const sharedUrl = shared && shared.token === state.token ? shared.url : null
 
   return (
-    <div className={styles.page}>
-      <header className={styles.top}>
-        <p className={styles.wordmark}>Courtroom of Code</p>
+    <div className="relative min-h-svh overflow-hidden">
+      <Spotlight />
+
+      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-8">
+        <p className="flex items-center gap-2.5 font-semibold">
+          <span className="grid size-8 place-items-center rounded-lg bg-accent/20 text-accent ring-1 ring-accent/40">
+            <GavelIcon className="size-4" aria-hidden="true" />
+          </span>
+          Courtroom of Code
+        </p>
+        <a
+          href="https://github.com/Niraj-22/courtroom-of-code"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Source on GitHub
+        </a>
       </header>
 
-      <div className={styles.intro}>
-        <h1>Put your code on trial.</h1>
-        <p>A prosecutor, a defence attorney and a judge argue over its exact lines. Then comes the verdict and a fix.</p>
-      </div>
-
-      <main className={styles.grid}>
-        <Evidence
-          state={state}
-          activeLine={active}
-          pulse={pulse}
-          headingRef={evidenceHeading}
-          editorRef={editor}
-          onCode={editCode}
-          onLanguage={(language) => dispatch({ type: 'language', language })}
-          onSample={chooseSample}
-          onStart={begin}
-          onEdit={backToEditor}
-        />
-
-        <section className={styles.court} aria-labelledby="court-heading">
-          <div className={styles.courtHead}>
-            <h2 id="court-heading" ref={courtHeading} tabIndex={-1}>
-              The court
-            </h2>
-            {readAloud.available && (
-              <Switch label="Read aloud" value={readAloud.on} onChange={(on) => readAloud.toggle(on)} />
-            )}
-          </div>
-
-          <p className="visually-hidden" role="status">
-            {announce}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 sm:px-8">
+        <div className="mx-auto grid max-w-3xl gap-4 pt-6 pb-10 text-center sm:pt-12">
+          <h1 className="bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl">
+            Put your code on trial.
+          </h1>
+          <p className="text-base text-muted-foreground sm:text-lg">
+            A prosecutor, a defence attorney and a judge argue over its exact lines. Then comes the verdict and a fix.
           </p>
+        </div>
 
-          <Seat
-            role="prosecutor"
-            title="Prosecution"
-            state={prosecutor}
-            status={prosecutor === 'preparing' ? 'The prosecution is preparing.' : 'Waiting for a case to be put on trial.'}
-          >
-            {charges && <ProsecutionSpeech data={charges} onActive={setActive} onJump={jump} />}
-          </Seat>
+        <main className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <Evidence
+            state={state}
+            activeLine={active}
+            pulse={pulse}
+            headingRef={evidenceHeading}
+            editorRef={editor}
+            onCode={editCode}
+            onLanguage={(language) => dispatch({ type: 'language', language })}
+            onSample={chooseSample}
+            onStart={begin}
+            onEdit={backToEditor}
+          />
 
-          <Seat
-            role="defence"
-            title="Defence"
-            state={advocate}
-            status={
-              advocate === 'preparing'
-                ? 'The defence is preparing.'
-                : noCharges
-                  ? 'No charges, so no defence is needed.'
-                  : 'Waits for the prosecution.'
-            }
-          >
-            {defence && charges && (
-              <DefenceSpeech data={defence} charges={charges.charges} onActive={setActive} onJump={jump} />
+          <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4" aria-labelledby="court-heading">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="court-heading" ref={courtHeading} tabIndex={-1} className="text-lg font-semibold">
+                The court
+              </h2>
+              {readAloud.available && (
+                <label className="flex items-center gap-2.5 text-sm text-muted-foreground">
+                  <Switch aria-label="Read aloud" checked={readAloud.on} onCheckedChange={(on) => readAloud.toggle(on)} />
+                  <span aria-hidden="true">Read aloud</span>
+                </label>
+              )}
+            </div>
+
+            <p className="sr-only" role="status">
+              {announce}
+            </p>
+
+            <Seat
+              role="prosecutor"
+              title="Prosecution"
+              state={prosecutor}
+              status={prosecutor === 'preparing' ? 'The prosecution is preparing.' : 'Waiting for a case to be put on trial.'}
+            >
+              {charges && <ProsecutionSpeech data={charges} onActive={setActive} onJump={jump} />}
+            </Seat>
+
+            <Seat
+              role="defence"
+              title="Defence"
+              state={advocate}
+              status={
+                advocate === 'preparing'
+                  ? 'The defence is preparing.'
+                  : noCharges
+                    ? 'No charges, so no defence is needed.'
+                    : 'Waits for the prosecution.'
+              }
+            >
+              {defence && charges && (
+                <DefenceSpeech data={defence} charges={charges.charges} onActive={setActive} onJump={jump} />
+              )}
+            </Seat>
+
+            <Seat
+              role="judge"
+              title="Judge"
+              state={judge}
+              status={
+                judge === 'preparing'
+                  ? 'The judge is preparing.'
+                  : failed
+                    ? 'The court did not reach a verdict.'
+                    : 'Waits to hear both sides.'
+              }
+              aside={
+                <div aria-hidden="true" className="-my-3 w-24">
+                  <Suspense fallback={null}>
+                    <Gavel ref={gavel} className="gavel-figure w-full" />
+                  </Suspense>
+                </div>
+              }
+            >
+              {verdict && charges && (
+                <ErrorBoundary message="The verdict couldn’t load. Reload the page and try again.">
+                  <Suspense fallback={<p>The judge is writing it up.</p>}>
+                    <Verdict
+                      verdict={verdict}
+                      charges={charges.charges}
+                      onActive={setActive}
+                      onJump={jump}
+                      canShare={canShare}
+                      isShared={!!sharedUrl}
+                      onShare={() => setShareOpen(true)}
+                      onAnother={another}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              )}
+            </Seat>
+
+            {state.limited && (
+              <LimitNotice key={`${state.limited.code}-${state.limited.retryAfter}`} limited={state.limited} onRetry={begin} />
             )}
-          </Seat>
-
-          <Seat
-            role="judge"
-            title="Judge"
-            state={judge}
-            status={
-              judge === 'preparing'
-                ? 'The judge is preparing.'
-                : failed
-                  ? 'The court did not reach a verdict.'
-                  : 'Waits to hear both sides.'
-            }
-            aside={
-              <div className={styles.gavel} aria-hidden="true">
-                <Suspense fallback={null}>
-                  <Gavel ref={gavel} className={styles.gavelFigure} />
-                </Suspense>
-              </div>
-            }
-          >
-            {verdict && charges && (
-              <ErrorBoundary message="The verdict couldn’t load. Reload the page and try again.">
-                <Suspense fallback={<p>The judge is writing it up.</p>}>
-                  <Verdict
-                    verdict={verdict}
-                    charges={charges.charges}
-                    onActive={setActive}
-                    onJump={jump}
-                    canShare={canShare}
-                    isShared={!!sharedUrl}
-                    onShare={() => setShareOpen(true)}
-                    onAnother={another}
-                  />
-                </Suspense>
-              </ErrorBoundary>
-            )}
-          </Seat>
-
-          {state.limited && <LimitNotice key={`${state.limited.code}-${state.limited.retryAfter}`} limited={state.limited} onRetry={begin} />}
-          {failed && state.error && (
-            <FailureNotice message={state.error.message} hasProgress={!!charges} onRetry={begin} />
-          )}
-        </section>
-      </main>
+            {failed && state.error && <FailureNotice message={state.error.message} hasProgress={!!charges} onRetry={begin} />}
+          </section>
+        </main>
+      </div>
 
       {payload && (
         <ErrorBoundary message="The share window couldn’t load. Reload the page and try again.">
@@ -241,10 +266,15 @@ export default function App() {
         </ErrorBoundary>
       )}
 
-      <footer className={styles.footer}>
+      <footer className="relative z-10 mx-auto max-w-7xl px-4 pb-10 text-sm text-muted-foreground sm:px-8">
         <p>
           Built by{' '}
-          <a href="https://niraj-chordia.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://niraj-chordia.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-foreground underline underline-offset-4"
+          >
             Niraj Chordia
           </a>
         </p>

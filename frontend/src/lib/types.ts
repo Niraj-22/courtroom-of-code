@@ -29,6 +29,8 @@ export interface Charge {
 }
 export interface ChargesData {
   opening: string
+  /** What the court judged the code as, when it is not what the visitor chose. */
+  language?: string
   charges: Charge[]
 }
 

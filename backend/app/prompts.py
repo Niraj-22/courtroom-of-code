@@ -46,8 +46,11 @@ empty if you found no one guilty.
 {GUARD}"""
 
 
-def prosecution_messages(lines: list[str], language: str) -> list[dict[str, str]]:
-    user = f"Language: {language}\n\n<code>\n{numbered(lines)}\n</code>\n\nBring your charges."
+def prosecution_messages(lines: list[str], language: str, note: str = "") -> list[dict[str, str]]:
+    extra = f"\n\n{note}" if note else ""
+    user = (
+        f"Language: {language}{extra}\n\n<code>\n{numbered(lines)}\n</code>\n\nBring your charges."
+    )
     return [{"role": "system", "content": PROSECUTOR}, {"role": "user", "content": user}]
 
 

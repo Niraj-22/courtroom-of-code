@@ -213,7 +213,10 @@ def test_a_case_with_no_charges_can_be_shared_too(api):
     case_id = api.post("/api/cases", json={**payload, "token": events["done"]["token"]}).json()[
         "id"
     ]
-    assert "NOT GUILTY" in api.get(f"/c/{case_id}").text.upper()
+    page = api.get(f"/c/{case_id}").text
+    assert "NOT GUILTY" in page.upper()
+    assert "The fix the court ordered" not in page  # nothing was ordered, so no empty box
+    assert "The judge" not in page and "The defence" not in page
 
 
 def test_ready_reports_without_revealing(api, db_url):

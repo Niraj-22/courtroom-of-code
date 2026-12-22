@@ -40,6 +40,7 @@ Events arrive in this order, each only when ready (the first usually takes 1 to 
   ]
 }
 ```
+`language` is what the court judged the code as. It differs from the request's `language` when the code is clearly written in another language (JavaScript pasted under Python); the prosecutor mentions it in the opening, and the page should show and highlight this language.
 `line` is 1-based and always a real, non-blank line of the pasted code. `severity` is `low | medium | high`.
 There can be 0 to 4 charges. With 0, no `defence` event follows: a `verdict` comes straight after.
 

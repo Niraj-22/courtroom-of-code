@@ -214,7 +214,13 @@ async def share_case(request: Request, settings: SettingsDep) -> JSONResponse:
         except LimitReached as error:
             raise ApiError(*LIMITS[error.scope]) from error
         result = trial.model_dump()
-        case_id = save_case(db, trial.language, trial.verdict.verdict, headline_of(result), result)
+        case_id = save_case(
+            db,
+            trial.charges.language or trial.language,
+            trial.verdict.verdict,
+            headline_of(result),
+            result,
+        )
     return JSONResponse({"id": str(case_id), "url": f"{base_url(request, settings)}/c/{case_id}"})
 
 

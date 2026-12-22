@@ -20,6 +20,7 @@ from app.grounding import (
     ground_rulings,
     verdict_of,
 )
+from app.language import NAMES, detect_language
 from app.llm import LLM, InvalidOutput, LLMBusy, LLMUnavailable
 from app.schemas import SCHEMAS, Defence, Prosecution, Verdict
 
@@ -81,7 +82,16 @@ def run_trial(code: str, language: str, llm: LLM) -> Iterator[Event]:
 
 
 def _trial(lines: list[str], language: str, llm: LLM, stats: Counter) -> Iterator[Event]:
-    messages = prompts.prosecution_messages(lines, language)
+    detected = detect_language("\n".join(lines), language)
+    note = ""
+    if detected:
+        note = (
+            f"The visitor labelled this code as {NAMES[language]}, but it is written in {NAMES[detected]}. "
+            f"Judge it as {NAMES[detected]}, and say so in your opening, in a few words."
+        )
+        stats["language_corrected"] += 1
+        language = detected
+    messages = prompts.prosecution_messages(lines, language, note)
     charges: list = []
     for attempt in range(2):
         prosecution = _ask(llm, messages, Prosecution, stats)
@@ -95,6 +105,7 @@ def _trial(lines: list[str], language: str, llm: LLM, stats: Counter) -> Iterato
         "type": "charges",
         "data": {
             "opening": prosecution.opening,
+            "language": language,
             "charges": [{"number": n, **c.model_dump()} for n, c in enumerate(charges, 1)],
         },
     }

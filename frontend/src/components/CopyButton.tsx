@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { Button } from '@astryxdesign/core/Button'
+import { Check, Copy } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 interface Props {
   text: string
   label: string
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'default' | 'secondary' | 'outline' | 'ghost'
+  size?: 'default' | 'sm' | 'lg'
   className?: string
 }
 
-export function CopyButton({ text, label, variant = 'secondary', className }: Props) {
+export function CopyButton({ text, label, variant = 'outline', size = 'default', className }: Props) {
   const [result, setResult] = useState('')
   async function copy() {
     try {
@@ -19,5 +21,10 @@ export function CopyButton({ text, label, variant = 'secondary', className }: Pr
     }
     setTimeout(() => setResult(''), 2000)
   }
-  return <Button label={result || label} variant={variant} onClick={copy} className={className} />
+  return (
+    <Button type="button" variant={variant} size={size} className={className} onClick={copy}>
+      {result === 'Copied' ? <Check /> : <Copy />}
+      {result || label}
+    </Button>
+  )
 }

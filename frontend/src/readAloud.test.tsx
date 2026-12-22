@@ -43,7 +43,7 @@ async function trialOf() {
 test('the switch is off by default, and a trial stays silent', async () => {
   render(<App />)
   const toggle = screen.getByRole('switch', { name: 'Read aloud' }) as HTMLInputElement
-  expect(toggle.checked).toBe(false)
+  expect(toggle.getAttribute('aria-checked')).toBe('false')
   const trial = await trialOf()
   trial.send('charges', CHARGES)
   await screen.findByText(CHARGES.opening)
@@ -77,7 +77,7 @@ test('the choice is remembered for the tab', async () => {
   await userEvent.click(screen.getByRole('switch', { name: 'Read aloud' }))
   first.unmount()
   render(<App />)
-  expect((screen.getByRole('switch', { name: 'Read aloud' }) as HTMLInputElement).checked).toBe(true)
+  expect(screen.getByRole('switch', { name: 'Read aloud' }).getAttribute('aria-checked')).toBe('true')
 })
 
 test('turning it off, or starting a new trial, stops what is being said', async () => {

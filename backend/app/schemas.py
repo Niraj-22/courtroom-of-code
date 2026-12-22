@@ -81,6 +81,7 @@ class ChargeOut(Strict):
 
 class ChargesEvent(Strict):
     opening: str
+    language: str | None = None  # what the court judged it as, if not what the visitor chose
     charges: list[ChargeOut]
 
 

@@ -86,6 +86,20 @@ def test_full_trial_streams_three_speeches_in_order():
     assert "?" in v["patched_code"] and v["diff"]
 
 
+def test_a_wrong_language_label_is_corrected_and_the_prosecutor_is_told():
+    js = "\n".join(['console.log("Hello")'] * (LINE - 1) + [f'const q = "{QUOTE}"', "const x = 1"])
+    evs, llm = events(prosecution(), defence(), verdict(), code=js)
+    assert evs[0]["data"]["language"] == "javascript"
+    first = llm.calls[0][-1]["content"]
+    assert "labelled this code as Python" in first and "written in JavaScript" in first
+    assert "Language: javascript" in llm.calls[1][-1]["content"]
+
+
+def test_a_right_label_adds_no_note():
+    evs, llm = events(prosecution(), defence(), verdict())
+    assert evs[0]["data"]["language"] == "python" and "labelled" not in llm.calls[0][-1]["content"]
+
+
 def test_the_defender_and_judge_see_only_the_cited_code():
     long_code = SQL_SAMPLE + "\n".join(f"# filler {i}" for i in range(100))
     _, llm = events(prosecution(), defence(), verdict(), code=long_code)
@@ -188,7 +202,8 @@ def test_a_patch_that_breaks_python_is_thrown_out():
     assert v["verdict"] == "guilty" and v["patched_code"] is None and v["edits"] == []
 
 
-def test_the_syntax_check_only_applies_to_languages_we_can_check():
+def test_the_syntax_check_only_applies_to_languages_we_can_check(monkeypatch):
+    monkeypatch.setattr("app.trial.detect_language", lambda code, selected: None)
     broken = verdict(
         patch=[
             {

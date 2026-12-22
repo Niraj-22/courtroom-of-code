@@ -42,7 +42,7 @@ A trial is one request that streams `charges`, `defence`, `verdict` and `done` e
 
 ## Stack
 
-React 19, TypeScript, Vite, Astryx components, a Hairline gavel figure. Python 3.13, FastAPI, Pydantic. Postgres (Neon in production, an embedded Postgres locally). Free tiers only, hosted on Vercel.
+React 19, TypeScript, Vite, Tailwind CSS with shadcn-style components, a Hairline gavel figure. Python 3.13, FastAPI, Pydantic. Postgres (Neon in production, an embedded Postgres locally). Free tiers only, hosted on Vercel.
 
 ## Run it locally
 

@@ -1,4 +1,6 @@
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
@@ -39,7 +41,8 @@ function seo(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), seo()],
+  plugins: [react(), tailwindcss(), seo()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5174, strictPort: true, proxy: { '/api': backend, '/c/': backend } },
   test: {
     environment: 'jsdom',

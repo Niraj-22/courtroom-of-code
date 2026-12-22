@@ -37,6 +37,8 @@ dev = [
 "app/grounding.py" = ["E501"]
 "app/share.py" = ["E501"]
 "app/db.py" = ["E501"]
+"app/language.py" = ["E501"]
+"app/trial.py" = ["E501"]
 "tests/*" = ["E501"]
 
 "../evals/*" = ["E501"]

@@ -40,6 +40,9 @@ def headline_of(result: dict[str, Any]) -> str:
 
 
 def _diff_rows(diff: str | None) -> list[dict[str, str]]:
+    """No diff means no rows. An empty string must not become one blank row, which reads as a fix."""
+    if not diff or not diff.strip():
+        return []
     rows = []
     for line in (diff or "").split("\n"):
         if line.startswith(("---", "+++")):
