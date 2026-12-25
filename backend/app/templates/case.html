@@ -78,6 +78,8 @@
       .tag { font-weight: 700; } .high { color: var(--prosecution); } .medium { color: var(--judge); } .low { color: var(--muted); }
       .conceded { color: var(--muted); font-weight: 700; }
       .foot { color: var(--muted); font-size: 0.9375rem; }
+      .byline { padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9375rem; }
+      .byline a { color: var(--foreground); font-weight: 600; text-underline-offset: 4px; }
       @media (max-width: 56rem) { .case { grid-template-columns: minmax(0, 1fr); } }
     </style>
   </head>
@@ -142,6 +144,7 @@
         <p class="summary">This link is wrong, or that case was never shared.</p>
       </section>
       {% endif %}
+      <footer class="byline">Built by <a href="https://niraj-chordia.vercel.app/" target="_blank" rel="noreferrer">Niraj Chordia</a></footer>
     </main>
   </body>
 </html>

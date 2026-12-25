@@ -264,3 +264,10 @@ def test_the_shared_page_colours_the_code():
 
     kinds = {k for line in ("def f(x):  # note", '    return "a" + 1') for k, _ in highlight(line)}
     assert {"keyword", "function", "string", "number", "comment"} <= kinds
+
+
+def test_every_shared_page_credits_its_author():
+    from app.share import case_page
+
+    page = case_page(None, "https://x.test")  # the "no such case" page uses the same layout
+    assert "Built by" in page and 'href="https://niraj-chordia.vercel.app/"' in page
